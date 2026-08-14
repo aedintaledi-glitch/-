@@ -3,86 +3,280 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>سامانه مدیریت فروشگاه پوشاک</title>
-  <meta name="description" content="سامانه مدیریت موجودی، فروش و ارسال کد تأیید پیامکی فروشگاه پوشاک">
+  <title>سامانه مدیریت فروشگاه پوشاک | خدمات فروش و احراز هویت پیامکی</title>
+  <meta name="description" content="سامانه جامع مدیریت فروشگاه پوشاک: موجودی، فروش، شاگردان، آگهی استخدام و ارسال کد تأیید پیامکی">
   <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --bg: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --card: #ffffff;
+      --border: #e2e8f0;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: Tahoma, 'Segoe UI', sans-serif;
-      background: linear-gradient(160deg, #0f172a 0%, #1e3a8a 50%, #1d4ed8 100%);
-      color: #f8fafc;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.8;
     }
-    .card {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.15);
-      backdrop-filter: blur(10px);
-      border-radius: 20px;
-      padding: 40px 32px;
-      max-width: 520px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .nav {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
-    .logo { font-size: 3rem; margin-bottom: 12px; }
-    h1 { font-size: 1.45rem; margin-bottom: 10px; font-weight: 700; }
-    .badge {
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--primary); }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #38bdf8 100%);
+      color: #fff;
+      padding: 56px 20px 48px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      margin-bottom: 12px;
+    }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 18px;
+      opacity: 0.95;
+      font-size: 0.98rem;
+    }
+    .hero .tag {
       display: inline-block;
-      background: rgba(56,189,248,0.2);
-      color: #7dd3fc;
-      border: 1px solid rgba(125,211,252,0.35);
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
       border-radius: 999px;
       padding: 4px 14px;
       font-size: 0.8rem;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-    p { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 14px; }
-    ul {
-      text-align: right;
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px;
+    }
+    h2 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #dbeafe;
+    }
+    h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    p { color: var(--muted); margin-bottom: 10px; font-size: 0.95rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.04);
+    }
+    .card .icon { font-size: 1.6rem; margin-bottom: 8px; }
+
+    .list {
       list-style: none;
-      margin: 20px 0;
-      color: #e2e8f0;
-      font-size: 0.92rem;
+      margin: 12px 0;
     }
-    ul li {
+    .list li {
       padding: 8px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.93rem;
     }
-    ul li:last-child { border-bottom: none; }
-    .footer {
-      margin-top: 22px;
-      font-size: 0.8rem;
+    .list li:last-child { border-bottom: none; }
+    .list li strong { color: var(--text); }
+
+    .contact-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .contact-box p { color: #1e40af; margin-bottom: 6px; }
+
+    footer {
+      background: #0f172a;
       color: #94a3b8;
+      text-align: center;
+      padding: 22px 16px;
+      font-size: 0.85rem;
+      margin-top: 20px;
     }
+    footer strong { color: #e2e8f0; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="logo">🏪</div>
-    <div class="badge">سامانه فعال</div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">فروشگاه پوشاک - سامانه مدیریت</div>
+      <div class="nav-links">
+        <a href="#services">خدمات</a>
+        <a href="#sms">پیامک و OTP</a>
+        <a href="#about">درباره ما</a>
+        <a href="#contact">تماس با ما</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="tag">پلتفرم مدیریت فروش و احراز هویت</div>
     <h1>سامانه مدیریت فروشگاه پوشاک</h1>
     <p>
-      این سامانه برای مدیریت موجودی، ثبت فروش، همکاری شاگردان
-      و ارسال کد تأیید پیامکی کاربران طراحی شده است.
+      سامانه‌ای برای مدیریت موجودی، ثبت فروش، همکاری شاگردان، آگهی استخدام
+      و ارسال کد تأیید پیامکی به کاربران. این صفحه معرفی رسمی خدمات سامانه است.
     </p>
-    <ul>
-      <li>📦 مدیریت محصولات و موجودی</li>
-      <li>🧾 ثبت فروش و رسید</li>
-      <li>👥 پنل فروشنده و شاگرد</li>
-      <li>🔐 ارسال کد تأیید پیامکی (OTP)</li>
-      <li>💼 آگهی استخدام فروشگاه</li>
-    </ul>
-    <p style="font-size:0.85rem">
-      پیامک‌های کد تأیید صرفاً برای ورود و احراز هویت کاربران همین سامانه ارسال می‌شوند.
-    </p>
-    <div class="footer">
-      نسخه وب سامانه مدیریت فروشگاه · استفاده داخلی / تجاری
-    </div>
-  </div>
+  </header>
+
+  <main class="container">
+
+    <section id="services">
+      <h2>خدمات و سرویس‌ها</h2>
+      <p>
+        این سامانه به فروشگاه‌های پوشاک کمک می‌کند فرآیند فروش، انبار و نیروی انسانی را
+        به‌صورت یکپارچه مدیریت کنند. خدمات اصلی به شرح زیر است:
+      </p>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">1</div>
+          <h3>مدیریت موجودی</h3>
+          <p>ثبت محصول، نوع کالا، قیمت، عکس و کنترل موجودی لحظه‌ای فروشگاه.</p>
+        </div>
+        <div class="card">
+          <div class="icon">2</div>
+          <h3>ثبت فروش و رسید</h3>
+          <p>ثبت فروش توسط شاگرد همراه با آپلود عکس لباس و رسید خرید.</p>
+        </div>
+        <div class="card">
+          <div class="icon">3</div>
+          <h3>پنل فروشنده و شاگرد</h3>
+          <p>دسترسی جداگانه برای مالک فروشگاه و شاگردان با مدیریت نام کاربری و رمز.</p>
+        </div>
+        <div class="card">
+          <div class="icon">4</div>
+          <h3>آگهی استخدام</h3>
+          <p>انتشار آگهی استخدام فروشگاه و آگهی جویندگان کار با متن آماده.</p>
+        </div>
+        <div class="card">
+          <div class="icon">5</div>
+          <h3>تحلیل فروش</h3>
+          <p>مشاهده کالاهای پرفروش، کمبود موجودی و پیشنهاد خرید مجدد.</p>
+        </div>
+        <div class="card">
+          <div class="icon">6</div>
+          <h3>احراز هویت پیامکی</h3>
+          <p>ارسال کد تأیید یک‌بارمصرف برای ثبت‌نام و ورود امن کاربران.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sms" style="margin-top:36px">
+      <h2>سرویس پیامک و کد تأیید (OTP)</h2>
+      <p>
+        سامانه برای امنیت حساب کاربری، در زمان ثبت‌نام و ورود، کد تأیید پیامکی ارسال می‌کند.
+        این پیامک‌ها صرفاً جنبه خدماتی و اطلاع‌رسانی دارند و تبلیغاتی نیستند.
+      </p>
+      <ul class="list">
+        <li><strong>کاربرد:</strong> تأیید شماره موبایل، ورود به پنل فروشنده و شاگرد</li>
+        <li><strong>محتوای پیامک:</strong> فقط کد یک‌بارمصرف و متن کوتاه تأیید هویت</li>
+        <li><strong>گیرندگان:</strong> کاربرانی که خودشان شماره را در سامانه وارد کرده‌اند</li>
+        <li><strong>عدم اشتراک‌گذاری:</strong> کد تأیید محرمانه است و نباید در اختیار دیگران قرار گیرد</li>
+      </ul>
+      <div class="card" style="margin-top:12px">
+        <h3>نمونه متن پیامک خدماتی</h3>
+        <p style="color:var(--text);margin:0">کد تأیید ورود به سامانه فروشگاه شما: #CODE#</p>
+      </div>
+    </section>
+
+    <section id="about" style="margin-top:36px">
+      <h2>درباره ما</h2>
+      <p>
+        سامانه مدیریت فروشگاه پوشاک با هدف ساده‌سازی کار فروشگاه‌های پوشاک و پوشاک خرده‌فروشی
+        طراحی شده است. تمرکز ما روی ابزارهای کاربردی روزانه است: موجودی، فروش، نیروهای فروش
+        و ارتباط امن با کاربر از طریق پیامک خدماتی.
+      </p>
+      <p>
+        این سامانه می‌تواند به‌صورت نسخه وب یا اپلیکیشن در اختیار فروشگاه‌ها قرار گیرد و
+        امکان توسعه تدریجی مانند پرداخت درون‌برنامه‌ای و گزارش پیشرفته را دارد.
+      </p>
+      <ul class="list">
+        <li><strong>حوزه فعالیت:</strong> نرم‌افزار مدیریت فروشگاه و خرده‌فروشی پوشاک</li>
+        <li><strong>نوع خدمت:</strong> سامانه نرم‌افزاری به همراه ارسال پیامک خدماتی OTP</li>
+        <li><strong>مخاطب:</strong> فروشندگان پوشاک، شاگردان فروشگاه، مدیران فروش</li>
+      </ul>
+    </section>
+
+    <section id="contact" style="margin-top:36px">
+      <h2>تماس با ما</h2>
+      <p>برای پشتیبانی، همکاری یا درخواست راه‌اندازی سامانه با ما در ارتباط باشید.</p>
+      <div class="contact-box">
+        <p><strong>پشتیبانی سامانه:</strong> از طریق پنل کاربری یا بخش تماس</p>
+        <p><strong>موضوعات قابل پیگیری:</strong> فعال‌سازی حساب، پیامک OTP، آموزش پنل فروشنده</p>
+        <p><strong>ساعات پاسخگویی:</strong> روزهای کاری، ۹ تا ۱۸</p>
+        <p style="margin-bottom:0">
+          <strong>ایمیل:</strong> support@example.com
+          <span style="font-size:0.85rem"> (این را با ایمیل واقعی خود عوض کنید)</span>
+        </p>
+      </div>
+    </section>
+
+    <section style="margin-top:36px">
+      <h2>حریم خصوصی و استفاده از پیامک</h2>
+      <p>
+        شماره موبایل کاربران فقط برای ارسال کد تأیید و اطلاع‌رسانی‌های ضروری مربوط به حساب کاربری
+        استفاده می‌شود. پیامک تبلیغاتی ناخواسته از این سامانه ارسال نمی‌گردد.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>سامانه مدیریت فروشگاه پوشاک</strong><br>
+    ارائه خدمات نرم‌افزاری مدیریت فروش و احراز هویت پیامکی
+  </footer>
+
 </body>
 </html>
